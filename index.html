@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Your library, Larkmoor Workshop (sample)</title>
+  <meta name="description" content="Sample library page, made for a proposal. Not connected to Kajabi.">
+  <link rel="icon" href="covers/the-first-client-call.svg">
+  <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to your courses</a>
+
+  <aside class="sample-bar" aria-label="About this sample">
+    <div class="wrap">
+      <p>Sample library, made for this proposal. Not connected to Kajabi.</p>
+      <button type="button" id="compare" aria-pressed="false" hidden>Show the plain list</button>
+    </div>
+  </aside>
+
+  <header class="site-header">
+    <div class="wrap">
+      <span class="brand">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="#24506e" d="M0 32V16a16 16 0 0 1 32 0v16h-9V16a7 7 0 0 0-14 0v16z"/><circle cx="16" cy="27" r="5" fill="#f2c14e"/></svg>
+        Larkmoor Workshop
+      </span>
+      <span class="learner">Signed in as Sample Learner</span>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap page-title">
+      <h1>Your library</h1>
+      <p id="summary">Everything you have access to.</p>
+    </div>
+
+    <!-- The script builds the sorted library here. Empty until it succeeds. -->
+    <div id="sorted-library" hidden></div>
+
+    <!-- ============================================================
+         INPUT: ONE FLAT LIST OF PRODUCT CARDS
+         This stands for what Kajabi prints: every product the learner
+         owns, in one list, all of the same kind. Image, title, text and
+         link follow Kajabi's public base theme; the progress line is our
+         addition. Four of the cards are access groups of one community.
+         If the script fails, this list simply stays on the page.
+         ============================================================ -->
+    <section class="wrap" id="product-list" aria-label="All products">
+      <div class="product-grid">
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/the-steady-studio-year.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[F|Planning] The Steady Studio Year</h2>
+          </a>
+          <p class="product-description">Plan twelve months of work, rest and income, then keep the plan going when a busy season arrives.</p>
+          <p class="product-progress">45% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/your-first-price-list.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Pricing|Beginner|25] Your First Price List</h2>
+          </a>
+          <p class="product-description">Put a clear price on three things you already sell.</p>
+          <p class="product-progress">100% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/the-first-client-call.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Clients|Beginner|40] The First Client Call</h2>
+          </a>
+          <p class="product-description">A simple shape for a first conversation, from hello to next step.</p>
+          <p class="product-progress">70% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/community-open-studio.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[C] Community: Open Studio</h2>
+          </a>
+          <p class="product-description">Weekly questions and answers.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/write-a-newsletter-people-open.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Marketing|Intermediate|55] Write a Newsletter People Open</h2>
+          </a>
+          <p class="product-description">Pick one topic, one reader and one day of the week.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/monthly-studio-review.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[M] Monthly Studio Review</h2>
+          </a>
+          <p class="product-description">A guided hour at the end of each month to look at work, money and energy.</p>
+          <p class="product-progress">30% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/a-week-on-one-page.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Planning|Beginner|20] A Week on One Page</h2>
+          </a>
+          <p class="product-description">Fit the whole week on a single sheet.</p>
+          <p class="product-progress">100% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/pricing-with-a-calm-head.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[F|Pricing] Pricing With a Calm Head</h2>
+          </a>
+          <p class="product-description">Work out what a project costs you, set a fair price and say it out loud.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/briefs-that-save-you-hours.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Clients|Intermediate|60] Briefs That Save You Hours</h2>
+          </a>
+          <p class="product-description">Eleven questions to ask before any work starts.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/quotes-in-three-sizes.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Pricing|Intermediate|50] Quotes in Three Sizes</h2>
+          </a>
+          <p class="product-description">Offer a small, a middle and a large option.</p>
+          <p class="product-progress">15% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/welcome-start-here.svg" alt="" width="640" height="400">
+            <h2 class="product-title">Welcome: Start Here</h2>
+          </a>
+          <p class="product-description">A short tour of the school and how to get help.</p>
+          <p class="product-progress">100% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/describe-what-you-do.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Marketing|Beginner|30] Describe What You Do</h2>
+          </a>
+          <p class="product-description">One plain sentence for your site, your email and the next dinner party.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/community-pricing-circle.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[C] Community: Pricing Circle</h2>
+          </a>
+          <p class="product-description">Talk through real quotes.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/plan-around-a-day-job.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Planning|Intermediate|45] Plan Around a Day Job</h2>
+          </a>
+          <p class="product-description">Make steady progress with six hours a week.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/found-by-the-right-people.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[F|Marketing] Found by the Right People</h2>
+          </a>
+          <p class="product-description">Build a small, honest marketing routine you can keep up in two hours a week.</p>
+          <p class="product-progress">12% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/moving-to-retainers.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Pricing|Advanced|90] Moving to Retainers</h2>
+          </a>
+          <p class="product-description">Turn repeat work into a monthly agreement.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/say-no-and-stay-friends.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Clients|Beginner|25] Say No and Stay Friends</h2>
+          </a>
+          <p class="product-description">Kind wording for work that is not right for you.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/a-portfolio-with-six-projects.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Marketing|Intermediate|75] A Portfolio With Six Projects</h2>
+          </a>
+          <p class="product-description">Choose less work and show it better.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/template-shelf.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[M] Template Shelf</h2>
+          </a>
+          <p class="product-description">Every worksheet from the club in one place, updated each quarter.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/hire-your-first-helper.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Planning|Advanced|80] Hire Your First Helper</h2>
+          </a>
+          <p class="product-description">Decide what to hand over, and write it down.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/when-a-project-goes-wrong.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Clients|Advanced|70] When a Project Goes Wrong</h2>
+          </a>
+          <p class="product-description">Reset the plan, the budget and the mood.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/community-marketing-table.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[C] Community: Marketing Table</h2>
+          </a>
+          <p class="product-description">Share drafts and get replies.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/better-photos-by-a-window.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Marketing|Beginner|20] Better Photos by a Window</h2>
+          </a>
+          <p class="product-description">Use daylight, a table and the phone you have.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/know-your-monthly-number.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Pricing|Beginner|35] Know Your Monthly Number</h2>
+          </a>
+          <p class="product-description">Find the income you need before you set a price.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/projects-people-rebook.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[F|Clients] Projects People Rebook</h2>
+          </a>
+          <p class="product-description">Run a project from first message to final file so clients want to come back.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/clear-the-backlog.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Planning|Beginner|30] Clear the Backlog</h2>
+          </a>
+          <p class="product-description">Sort old tasks into do, drop and later.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/launch-in-fourteen-days.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Marketing|Advanced|95] Launch in Fourteen Days</h2>
+          </a>
+          <p class="product-description">A two-week plan for a small new offer.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/guest-workshop-recordings.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[M] Guest Workshop Recordings</h2>
+          </a>
+          <p class="product-description">Past live sessions with notes, sorted by month.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/feedback-without-the-dread.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Clients|Intermediate|35] Feedback Without the Dread</h2>
+          </a>
+          <p class="product-description">Ask better questions and get useful answers.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/raise-your-prices-politely.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[S|Pricing|Intermediate|40] Raise Your Prices Politely</h2>
+          </a>
+          <p class="product-description">A letter, a date and a clear reason.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/community-club-members.svg" alt="" width="640" height="400">
+            <h2 class="product-title">[C] Community: Club Members</h2>
+          </a>
+          <p class="product-description">A quieter room for the club.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+        <article class="product">
+          <a class="product-link" href="#sample-note">
+            <img class="product-image" src="covers/bonus-reading-notes-2026.svg" alt="" width="640" height="400">
+            <h2 class="product-title">Bonus: Reading Notes 2026</h2>
+          </a>
+          <p class="product-description">Short notes on nine useful books.</p>
+          <p class="product-progress">0% complete</p>
+        </article>
+      </div>
+    </section>
+    <!-- END OF INPUT -->
+  </main>
+
+  <footer class="site-footer" id="sample-note" tabindex="-1">
+    <div class="wrap">
+      <p>This is a sample with invented courses. On a live site, each card opens its course.</p>
+    </div>
+  </footer>
+
+  <dialog id="sample-dialog" aria-labelledby="sample-dialog-title">
+    <h2 id="sample-dialog-title"></h2>
+    <p id="sample-dialog-text"></p>
+    <form method="dialog"><button class="button">Back to the library</button></form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
