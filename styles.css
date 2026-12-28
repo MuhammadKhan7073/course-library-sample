@@ -152,6 +152,11 @@ main:focus, section:focus, footer:focus { outline: none; }
 /* SAMPLE ONLY: naming part for the site owner */
 .naming { padding-block: 3.5rem; border-top: 6px solid var(--sun); }
 .naming .group-head p { max-width: 42rem; }
+.naming-steps { max-width: 42rem; margin-bottom: 2.25rem; }
+.naming-steps h3 { margin: 0 0 .6rem; font-size: 1.1875rem; }
+.naming-steps ol { margin: 0 0 .8rem; padding-left: 1.4rem; }
+.naming-steps li { margin-bottom: .35rem; }
+.naming-steps p { color: var(--soft); }
 .naming-try { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto 1fr; gap: 1.25rem 2.5rem; align-items: start; }
 .naming-result { grid-area: 1 / 2 / 3 / 3; }
 .naming label { display: block; margin-bottom: .5rem; font-weight: 600; }
