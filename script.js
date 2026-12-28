@@ -47,6 +47,8 @@
     };
   }
 
+  window.readCourseTitle = parseTitle; /* SAMPLE ONLY: used by the naming part below */
+
   function readCard(card) {
     var get = function (selector) { return card.querySelector(selector); };
     var text = function (selector) { var n = get(selector); return n ? n.textContent.trim() : ''; };
@@ -307,6 +309,40 @@
   var dialog = document.getElementById('sample-dialog');
   if (sorted.hidden) return;
   compare.hidden = false;
+
+  /* The naming part uses the same reader as the library itself. */
+  var byId = function (id) { return document.getElementById(id); };
+  var input = byId('naming-input');
+  var places = { F: 'Flagship Courses', S: 'Short Courses', M: 'Membership Club', C: 'Community', X: 'More courses' };
+  function showPlace() {
+    var course = window.readCourseTitle(input.value);
+    var facts = [course.topic, course.level, course.minutes ? course.minutes + ' min' : ''].filter(Boolean).join(', ');
+    var empty = !input.value.trim();
+    byId('naming-section').textContent = empty ? 'Type a title first' : places[course.type];
+    byId('naming-name').textContent = course.name;
+    byId('naming-facts').textContent = facts;
+    byId('naming-note').textContent = empty ? '' : {
+      F: 'F stands for flagship. The topic is optional.',
+      S: facts ? 'Topic, level and minutes feed the three filters. A new topic adds itself to the list.' : 'Add topic, level and minutes, and the three filters pick them up.',
+      M: 'M stands for membership club. One letter is enough.',
+      C: 'It gets no card of its own. All groups share one community link.',
+      X: 'No valid code, so it still shows here and nothing gets lost.'
+    }[course.type];
+    Array.prototype.forEach.call(byId('naming-examples').children, function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.title === input.value));
+    });
+  }
+  input.addEventListener('input', showPlace);
+  byId('naming-examples').addEventListener('click', function (e) {
+    if (!e.target.dataset.title) return;
+    input.value = e.target.dataset.title;
+    showPlace();
+  });
+  byId('naming').hidden = false;
+  byId('naming-link').hidden = false;
+  showPlace();
+  if (location.hash === '#naming') byId('naming').scrollIntoView();
+
   compare.addEventListener('click', function () {
     var showPlain = plain.hidden;
     plain.hidden = !showPlain;

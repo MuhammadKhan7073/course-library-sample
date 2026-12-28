@@ -47,6 +47,8 @@ main:focus, section:focus, footer:focus { outline: none; }
 .sample-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; min-height: 3rem; }
 .sample-bar button { flex: none; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .sample-bar :focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+.sample-actions { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.sample-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 650; text-underline-offset: .2em; }
 .site-header { border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
 .brand { display: flex; align-items: center; gap: .75rem; font-size: 1.1875rem; font-weight: 700; }
@@ -147,6 +149,23 @@ main:focus, section:focus, footer:focus { outline: none; }
 .product-description { margin-top: .35rem; color: var(--soft); font-size: 1rem; }
 .product-progress { margin-top: .25rem; font-size: 1rem; }
 
+/* SAMPLE ONLY: naming part for the site owner */
+.naming { padding-block: 3.5rem; border-top: 6px solid var(--sun); }
+.naming .group-head p { max-width: 42rem; }
+.naming-try { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto 1fr; gap: 1.25rem 2.5rem; align-items: start; }
+.naming-result { grid-area: 1 / 2 / 3 / 3; }
+.naming label { display: block; margin-bottom: .5rem; font-weight: 600; }
+.naming input { width: 100%; min-height: 52px; padding: 0 .9rem; border: 1px solid var(--field); border-radius: 6px; background: var(--paper); color: inherit; font: inherit; font-weight: 600; }
+.naming-hint { margin: 0 0 .5rem; color: var(--soft); }
+.naming-examples { display: flex; flex-wrap: wrap; gap: .6rem; }
+.naming-examples button { min-height: 44px; padding: 0 1rem; border: 1px solid var(--field); border-radius: 6px; background: var(--paper); font-weight: 600; cursor: pointer; }
+.naming-examples button:hover { border-color: var(--ink); }
+.naming-examples [aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: #fff; }
+.naming-result { min-height: 15.5rem; padding: 1.5rem; border-radius: 6px; background: var(--mist); overflow-wrap: anywhere; }
+.naming-section { font-size: 1.625rem; font-weight: 700; line-height: 1.2; }
+.naming-name { margin-top: 1rem; font-size: 1.125rem; font-weight: 650; }
+.naming-note { margin-top: 1rem; color: var(--soft); }
+
 .site-footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--soft); }
 dialog { width: min(100% - 2.5rem, 28rem); padding: 1.75rem; border: 1px solid var(--field); border-radius: 8px; color: var(--ink); }
 dialog::backdrop { background: rgb(20 35 42 / .55); }
@@ -163,6 +182,10 @@ dialog p { margin: .5rem 0 1.5rem; }
   .site-header .wrap { min-height: 4rem; }
   .learner { display: none; }
   .sample-bar .wrap { padding-block: .5rem 0; flex-direction: column; align-items: flex-start; }
+  .naming { padding-block: 2.5rem; }
+  .naming-try { grid-template-columns: 1fr; grid-template-rows: none; }
+  .naming-result { grid-area: auto; order: 1; min-height: 14rem; padding: 1.25rem; }
+  .naming-more { order: 2; }
   .page-title { padding-block: 2rem 1rem; }
   .group { padding-block: 2.5rem; }
   .group-continue { padding-block: 2rem; }

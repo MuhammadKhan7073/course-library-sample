@@ -16,7 +16,10 @@
   <aside class="sample-bar" aria-label="About this sample">
     <div class="wrap">
       <p>Sample library with invented courses. Not connected to Kajabi.</p>
-      <button type="button" id="compare" aria-pressed="false" hidden>Show the plain list</button>
+      <div class="sample-actions">
+        <a href="#naming" id="naming-link" hidden>How it sorts</a>
+        <button type="button" id="compare" aria-pressed="false" hidden>Show the plain list</button>
+      </div>
     </div>
   </aside>
 
@@ -309,6 +312,39 @@
     </section>
     <!-- END OF INPUT -->
   </main>
+
+  <!-- SAMPLE ONLY: shows the site owner how the naming works. Customers never get this part. -->
+  <section class="naming" id="naming" aria-labelledby="naming-title" tabindex="-1" hidden>
+    <div class="wrap">
+      <div class="group-head">
+        <h2 id="naming-title">How a course finds its section</h2>
+        <p>For the site owner only. A short code in front of the course title does the sorting, and this page leaves it out for customers.</p>
+      </div>
+      <div class="naming-try" id="naming-try">
+        <div>
+          <label for="naming-input">Course title in the admin area. Change it and watch the card.</label>
+          <input id="naming-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="[S|Pricing|Beginner|25] Your First Price List">
+        </div>
+        <div class="naming-more">
+          <p class="naming-hint">Or try one of these</p>
+          <div class="naming-examples" id="naming-examples">
+            <button type="button" data-title="[F|Planning] The Steady Studio Year">Flagship course</button>
+            <button type="button" data-title="[S|Pricing|Beginner|25] Your First Price List">Short course</button>
+            <button type="button" data-title="[M] Template Shelf">Membership club</button>
+            <button type="button" data-title="[C] Pricing Circle">Community group</button>
+            <button type="button" data-title="Bonus: Reading Notes 2026">No code</button>
+          </div>
+        </div>
+        <div class="naming-result" role="status">
+          <p>Customers find it under</p>
+          <p class="naming-section" id="naming-section"></p>
+          <p class="naming-name" id="naming-name"></p>
+          <p id="naming-facts"></p>
+          <p class="naming-note" id="naming-note"></p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer class="site-footer" id="sample-note" tabindex="-1">
     <div class="wrap">
